@@ -1897,6 +1897,9 @@ document.addEventListener('DOMContentLoaded', function () {
 .cr-btn--ghost{background:#fff;color:#08324f;border:1.5px solid #08324f;box-shadow:none}
 .cr-btn--ghost:hover{background:#f1f6fb;box-shadow:none}
 
+/* internships */
+.cr-intern-tag{display:inline-block;background:#e8f4ff;color:#1378bc;border-radius:999px;font-size:.72rem;font-weight:700;padding:3px 10px;margin-left:8px;vertical-align:middle;letter-spacing:.02em}
+.cr-fresh-note{margin-top:12px;background:#e8f4ff;border:1px solid #cfe6f8;color:#08324f;border-radius:12px;padding:12px 14px;font-size:.9rem;line-height:1.55}
 /* roles panel */
 .cr-roles{background:#08324f;border-radius:28px;padding:clamp(20px,4vw,40px);box-shadow:0 30px 60px -28px rgba(8,50,79,.7)}
 .cr-roles h2{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(1.4rem,3vw,1.9rem);color:#fff;margin:0 0 18px}
@@ -2009,6 +2012,22 @@ document.addEventListener('DOMContentLoaded', function () {
   .cr-dialog__head{padding:22px 20px 18px}.cr-dialog__body{padding:20px 20px 6px}.cr-dialog__foot{padding:14px 20px 20px}.cr-submiterr{margin:0 20px 12px}
   .cr-role__actions{grid-template-columns:1fr}
 }
+
+/* apply modal: compact so the form fits without scrolling + styled privacy line */
+.cr-dialog{max-height:96vh;max-height:96dvh}
+.cr-dialog__head{padding:16px 24px 12px}
+.cr-dialog__head h2{font-size:clamp(1.05rem,3vw,1.3rem);margin:0 36px 4px 0;line-height:1.25}
+.cr-dialog__step{font-size:.82rem}
+.cr-dialog__body{padding:14px 24px 4px}
+.cr-grid{gap:10px}
+.cr-f label,.cr-q{margin-bottom:4px}
+.cr-f input[type=text],.cr-f input[type=email],.cr-f input[type=tel],.cr-f input[type=number]{height:42px}
+.cr-dialog__foot{padding:10px 24px 16px}
+.cr-dialog .privacy-consent{display:flex;align-items:flex-start;gap:10px;margin:0;padding:8px 24px 0;font-size:.8rem;line-height:1.45;color:#3d4d5c;text-align:left;cursor:pointer;width:100%;box-sizing:border-box;flex:none}
+.cr-dialog .privacy-consent input[type=checkbox]{flex:0 0 auto;width:17px;height:17px;min-width:17px;margin:2px 0 0;padding:0;accent-color:#1378bc;cursor:pointer}
+.cr-dialog .privacy-consent a{color:#1378bc;text-decoration:underline}
+@media (max-height:680px){.cr-dialog__head{padding:12px 20px 10px}.cr-dialog__body{padding:10px 20px 2px}.cr-dialog__foot{padding:8px 20px 12px}.cr-dialog .privacy-consent{padding:6px 20px 0}}
+@media (max-width:600px){.cr-dialog__head{padding:14px 18px 10px}.cr-dialog__body{padding:12px 18px 2px}.cr-dialog__foot{padding:8px 18px 14px}.cr-dialog .privacy-consent{padding:6px 18px 0}}
 </style>
 
 <div class="cr-page" id="careersMain">
@@ -2090,6 +2109,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <!-- STEP 2 -->
           <div class="cr-pane" data-pane="2">
             <p class="cr-stepttl">Step 2 • Career Details</p>
+            <div class="cr-fresh-note" id="crFreshNote" style="display:none"><b>Internship – freshers only.</b> Students and recent graduates are welcome to apply.</div>
             <div id="crExp" style="margin-top:12px">
               <div class="cr-grid">
                 <div class="cr-f" data-f="exp"><label for="crExpYrs">Experience (Years) <em>*</em></label><input id="crExpYrs" type="number" step="0.5" min="2" placeholder="Minimum 2"/><div class="cr-err">Enter your experience in years.</div></div>
@@ -2231,8 +2251,64 @@ document.addEventListener('DOMContentLoaded', function () {
       req: ['Graduate/Postgraduate in the relevant subject or a closely related discipline.','B.Ed. or an equivalent teaching qualification is preferred where applicable.','Minimum 2–4 years of hands-on teaching experience.','Strong subject knowledge, classroom management, lesson-planning and student-mentoring skills.','Ability to teach the relevant board syllabus and communicate effectively with students and parents.','Preferred subjects: Mathematics, Physics, Chemistry, Biology, English, Kannada, Hindi, Social Science, Accountancy, Economics, Business Studies and Computer Science. Candidates may be considered for one or more subjects depending on demonstrated expertise.'],
       benefits: ['Salary: To be finalised based on subject specialisation, qualifications and teaching experience (per class/hourly basis).'],
       selection: ['Practical assessment: Subject knowledge test, lesson plan and demonstration class.','Final selection will be made by AsquareB Knowledge Orbit management following interviews and practical assessments.']
+    },
+    {
+      id: 'intern-career-counselling', title: 'Career Counselling & Education Advisory Intern', dept: 'Internships', intern: true, team: 'Student Services',
+      type: 'Internship | 1–6 Months', location: 'Bengaluru', exp: 'Freshers', relocateTo: 'Bengaluru, Karnataka',
+      summary: 'Understand career counselling and educational guidance, student profiling and pathways, and assist the counselling team under supervision.',
+      resp: ['Understand career counselling and educational guidance.','Learn about DMIT, SAT, and student profiling.','Explore academic and career pathways.','Assist in student and parent interactions under supervision.','Coordinate counselling appointments and follow-ups.','Assist in student reports and documentation.'],
+      req: ['Preferred: Psychology, Education, Social Work, Human Resources, or related disciplines.','Freshers only — no work experience required.','Open to college/university students, students needing a mandatory internship, and fresh graduates.'],
+      benefits: ['Full-time or part-time, as per the opening; office-based or hybrid where available.','Training, mentorship and performance evaluation.','Internship certificate upon successful completion and fulfilment of requirements.','High-performing interns may be considered for future employment opportunities, subject to vacancies and selection criteria.'],
+      selection: []
+    },
+    {
+      id: 'intern-marketing-partnerships', title: 'Marketing & Institutional Partnerships Intern', dept: 'Internships', intern: true, team: 'Marketing & Business Development',
+      type: 'Internship | 1–6 Months', location: 'Bengaluru', exp: 'Freshers', relocateTo: 'Bengaluru, Karnataka',
+      summary: 'Gain hands-on exposure to digital and offline marketing, lead generation and institutional partnership development.',
+      resp: ['Digital and offline marketing.','Social media content and campaign planning.','Lead generation and market research.','Institutional partnership development.','Seminar and event coordination.','Marketing performance reporting.'],
+      req: ['Preferred: Marketing, Business Administration, Commerce, Mass Communication, or related disciplines.','Freshers only — no work experience required.','Open to college/university students, students needing a mandatory internship, and fresh graduates.'],
+      benefits: ['Full-time or part-time, as per the opening; office-based or hybrid where available.','Training, mentorship and performance evaluation.','Internship certificate upon successful completion and fulfilment of requirements.','High-performing interns may be considered for future employment opportunities, subject to vacancies and selection criteria.'],
+      selection: []
+    },
+    {
+      id: 'intern-technical-digital', title: 'Technical & Digital Systems Intern', dept: 'Internships', intern: true, team: 'Technology & Digital Operations',
+      type: 'Internship | 1–6 Months', location: 'Bengaluru', exp: 'Freshers', relocateTo: 'Bengaluru, Karnataka',
+      summary: 'Learn website management, basic development, AI tools, CRM and digital content creation alongside the technology team.',
+      resp: ['Website management and CMS operations.','WordPress and basic website development.','HTML, CSS, and JavaScript.','AI tools and prompt engineering.','Social media content creation and publishing.','CRM and database management.','SEO and website analytics.','Canva and digital creative tools.'],
+      req: ['Preferred: BCA, MCA, B.Sc. Computer Science, B.Tech, IT, Digital Media, or related disciplines.','Freshers only — no work experience required.','Open to college/university students, students needing a mandatory internship, and fresh graduates.'],
+      benefits: ['Full-time or part-time, as per the opening; office-based or hybrid where available.','Training, mentorship and performance evaluation.','Internship certificate upon successful completion and fulfilment of requirements.','High-performing interns may be considered for future employment opportunities, subject to vacancies and selection criteria.'],
+      selection: []
+    },
+    {
+      id: 'intern-front-office', title: 'Front Office & Student Relations Intern', dept: 'Internships', intern: true, team: 'Administration & Student Support',
+      type: 'Internship | 1–6 Months', location: 'Bengaluru', exp: 'Freshers', relocateTo: 'Bengaluru, Karnataka',
+      summary: 'Learn front-office operations, professional communication and student and parent relationship management.',
+      resp: ['Front-office and reception operations.','Professional communication and telephone etiquette.','Student and parent relationship management.','Enquiry handling and appointment scheduling.','CRM and data entry.','Admission documentation and administration.'],
+      req: ['Preferred: BBA, B.Com, BA, BCA, Hospitality Management, or related disciplines.','Freshers only — no work experience required.','Open to college/university students, students needing a mandatory internship, and fresh graduates.'],
+      benefits: ['Full-time or part-time, as per the opening; office-based or hybrid where available.','Training, mentorship and performance evaluation.','Internship certificate upon successful completion and fulfilment of requirements.','High-performing interns may be considered for future employment opportunities, subject to vacancies and selection criteria.'],
+      selection: []
+    },
+    {
+      id: 'intern-accounts-finance', title: 'Accounts & Finance Intern', dept: 'Internships', intern: true, team: 'Finance & Accounts',
+      type: 'Internship | 1–6 Months', location: 'Bengaluru', exp: 'Freshers', relocateTo: 'Bengaluru, Karnataka',
+      summary: 'Learn day-to-day accounting, fee records, vouchers and financial reporting with the finance team.',
+      resp: ['Basic accounting procedures.','Tally Prime and Excel.','Fee collection and financial record management.','Receipts, vouchers, and bank reconciliation.','Accounts payable and receivable.','Introduction to GST, TDS, and payroll.','Financial reporting and budgeting support.'],
+      req: ['Preferred: B.Com, M.Com, BBA Finance, or related disciplines.','Freshers only — no work experience required.','Open to college/university students, students needing a mandatory internship, and fresh graduates.'],
+      benefits: ['Full-time or part-time, as per the opening; office-based or hybrid where available.','Training, mentorship and performance evaluation.','Internship certificate upon successful completion and fulfilment of requirements.','High-performing interns may be considered for future employment opportunities, subject to vacancies and selection criteria.'],
+      selection: []
+    },
+    {
+      id: 'intern-subject-expert', title: 'Subject Expert – Teaching & Mentoring Intern', dept: 'Internships', intern: true, team: 'Academic Services',
+      type: 'Internship | 1–6 Months', location: 'Bengaluru', exp: 'Freshers', relocateTo: 'Bengaluru, Karnataka',
+      summary: 'Learn teaching methodologies, lesson planning and student mentoring with the academic team.',
+      resp: ['Teaching methodologies and lesson planning.','Preparation of worksheets and study materials.','Student mentoring and doubt clearing.','Academic assessments and evaluation.','Remedial and enrichment learning.','Syllabus tracking and revision planning.','Classroom management and parent communication.'],
+      req: ['Preferred: B.Ed., D.Ed., BA, B.Sc., B.Com, MA, M.Sc., M.Com, or relevant subject specialisations.','Freshers only — no work experience required.','Open to college/university students, students needing a mandatory internship, and fresh graduates.'],
+      benefits: ['Full-time or part-time, as per the opening; office-based or hybrid where available.','Training, mentorship and performance evaluation.','Internship certificate upon successful completion and fulfilment of requirements.','High-performing interns may be considered for future employment opportunities, subject to vacancies and selection criteria.'],
+      selection: []
     }
   ];
+
+
 
   var $ = function (id) { return document.getElementById(id); };
   document.body.appendChild($('crModal')); document.body.appendChild($('crToast'));
@@ -2259,14 +2335,14 @@ document.addEventListener('DOMContentLoaded', function () {
       if (r.dept !== lastDept) { html += '<div class="cr-dept">' + esc(r.dept) + '</div>'; lastDept = r.dept; }
       html += '<article class="cr-role' + (r.id === openId ? ' is-open' : '') + '" id="role-' + esc(r.id) + '" data-id="' + esc(r.id) + '">' +
         '<button type="button" class="cr-role__head" aria-expanded="' + (r.id === openId) + '">' +
-          '<span><span class="cr-role__title">' + esc(r.title) + '</span><span class="cr-role__meta">' + esc(r.type) + ' • ' + esc(r.location) + ' • ' + esc(r.exp) + '</span></span>' +
+          '<span><span class="cr-role__title">' + esc(r.title) + (r.intern ? '<span class="cr-intern-tag">Freshers</span>' : '') + '</span><span class="cr-role__meta">' + esc(r.type) + ' • ' + esc(r.location) + (r.intern ? '' : ' • ' + esc(r.exp)) + '</span></span>' +
           '<span class="cr-role__arrow">' + ARROW + '</span></button>' +
         '<div class="cr-role__body">' +
           '<p class="cr-role__sum">' + esc(r.summary) + '</p>' +
-          '<div class="cr-cols"><div><h3>Responsibilities</h3><ul class="cr-list">' + r.resp.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-          '<div><h3>Requirements</h3><ul class="cr-list">' + r.req.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-          '<h3>Benefits</h3><ul class="cr-list">' + r.benefits.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-          '<h3>Selection Process</h3><ul class="cr-list">' + r.selection.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>' +
+          '<div class="cr-cols"><div><h3>' + (r.intern ? 'Learning Opportunities' : 'Responsibilities') + '</h3><ul class="cr-list">' + r.resp.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+          '<div><h3>' + (r.intern ? 'Eligibility &amp; Preferred Qualifications' : 'Requirements') + '</h3><ul class="cr-list">' + r.req.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+          '<h3>' + (r.intern ? 'Internship Benefits' : 'Benefits') + '</h3><ul class="cr-list">' + r.benefits.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+          (r.intern ? '' : '<h3>Selection Process</h3><ul class="cr-list">' + r.selection.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>') + '</div></div>' +
           '<div class="cr-role__actions"><button type="button" class="cr-btn" data-apply="' + esc(r.id) + '">Apply now</button><button type="button" class="cr-btn cr-btn--ghost" data-close="1">Close</button></div>' +
         '</div></article>';
     });
@@ -2306,6 +2382,9 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.is-bad').forEach(function (n) { n.classList.remove('is-bad'); });
     $('crDlgTitle').textContent = 'Apply for ' + current.title;
     $('crLoc').textContent = current.relocateTo;
+    /* internships: freshers only, no experience / CTC details */
+    $('crExp').style.display = current.intern ? 'none' : '';
+    $('crFreshNote').style.display = current.intern ? 'block' : 'none';
     $('crSubmitErr').style.display = 'none';
     goto(1);
     modal.removeAttribute('hidden'); modal.classList.add('is-open');
@@ -2331,6 +2410,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* live minimum-experience check: shows the message and blocks Next/Submit while experience < MIN_EXP */
   function expTooLow() {
+    if (current && current.intern) return false;
     var raw = $('crExpYrs').value.trim();
     return raw !== '' && !isNaN(parseFloat(raw)) && parseFloat(raw) < MIN_EXP;
   }
@@ -2339,6 +2419,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var low = expTooLow();
     $('crNext').disabled = low;
     var f = fld('exp');
+    if (!low) f.classList.remove('is-bad');
     if (low) { f.querySelector('.cr-err').textContent = 'Minimum ' + MIN_EXP + ' years of experience is required.'; f.classList.add('is-bad'); }
   }
 
@@ -2386,7 +2467,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (n === 2) {
       var t = 'Experienced';
       var num = function (id) { return v(id) !== '' && !isNaN(parseFloat(v(id))) && parseFloat(v(id)) >= 0; };
-      {
+      if (!current.intern) {
         var expEl = fld('exp'), expErr = expEl.querySelector('.cr-err');
         if (!num('crExpYrs')) { expErr.textContent = 'Enter your experience in years.'; ok = flag(expEl, true) && ok; }
         else if (parseFloat(v('crExpYrs')) < MIN_EXP) { expErr.textContent = 'Minimum ' + MIN_EXP + ' years of experience is required.'; ok = flag(expEl, true) && ok; }
@@ -2455,7 +2536,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (expTooLow()) { fail('Minimum ' + MIN_EXP + ' years of experience is required to apply.'); return; }
     if (!$('crPrivacy').checked) { fail('Please confirm that you have read the Privacy Policy before submitting.'); $('crPrivacy').focus(); return; }
     submitting = true; var btn = $('crNext'); btn.disabled = true; btn.textContent = 'Submitting\u2026'; $('crSubmitErr').style.display = 'none';
-    var t = 'Experienced', exp = true;
+    var intern = !!current.intern, t = intern ? 'Fresher' : 'Experienced', exp = !intern;
     var langs = [].map.call(document.querySelectorAll('#crLangs input:checked'), function (c) { return c.value; });
     var skills = [].map.call(document.querySelectorAll('#crSkills .cr-skill'), function (r) {
       return { name: r.querySelector('input').value.trim(), rating: parseInt(r.getAttribute('data-rating'), 10) || 0 };
@@ -2479,7 +2560,7 @@ document.addEventListener('DOMContentLoaded', function () {
           experience_years: exp ? $('crExpYrs').value : '',
           previous_industry: exp ? $('crInd').value.trim() : '',
           current_ctc_lpa: exp ? $('crCur').value : '',
-          expected_ctc_lpa: $('crCtcE').value,
+          expected_ctc_lpa: intern ? '0' : $('crCtcE').value,
           notice_period: exp ? $('crNotice').value.trim() : '',
           languages: langs,
           relocate: radio('crReloc'),
@@ -2783,4 +2864,3 @@ html body header#asbHeader nav#asbNav .asb-header__dropdown-item:hover{color:#ff
 <script src="asqivo.js?v=3" charset="utf-8" defer></script>
 </body>
 </html>
-
